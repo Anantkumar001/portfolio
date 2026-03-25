@@ -1,0 +1,61 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-[#0e0e12] text-gray-900 dark:text-[#fcf8fe];
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: -0.01em;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* The Glass Container from Obsidian Neon rules */
+  .glass {
+    @apply bg-white/60 dark:bg-[#2c2b32]/60 backdrop-blur-lg border border-white/20 dark:border-[#48474c]/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+  
+  /* Advanced glass cards without borders for pure tonal layering */
+  .card {
+    @apply bg-white dark:bg-[#19191e]/90 backdrop-blur-md rounded-2xl p-6 transition-all duration-500 ease-out;
+    @apply hover:bg-gray-50 dark:hover:bg-[#25252b] hover:transform hover:-translate-y-2;
+    /* Remove shadow in dark mode, use spacing and color shift for elevation */
+    @apply shadow-lg dark:shadow-none border border-gray-100 dark:border-[#48474c]/15;
+  }
+  
+  /* Primary Neon Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#ba9eff] to-[#53ddfc] bg-clip-text text-transparent font-bold;
+  }
+
+  /* Buttons following the "Ghost Border" & neon interaction rules */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center rounded-xl px-8 py-3.5 font-semibold text-[#000000] transition-all duration-300 overflow-hidden z-10;
+    @apply bg-gradient-to-br from-[#ba9eff] to-[#53ddfc] hover:shadow-[0_0_20px_rgba(186,158,255,0.4)];
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl px-8 py-3.5 font-semibold transition-all duration-300;
+    @apply bg-white dark:bg-[#25252b] text-gray-800 dark:text-[#fcf8fe] border border-gray-200 dark:border-[#48474c]/50;
+    @apply hover:bg-gray-50 dark:hover:bg-[#2c2b32] hover:border-primary-400/50;
+  }
+  
+  .section-padding {
+    @apply py-24 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container {
+    @apply max-w-7xl mx-auto;
+  }
+}
